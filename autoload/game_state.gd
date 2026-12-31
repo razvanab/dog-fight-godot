@@ -374,7 +374,10 @@ func _register_inputs() -> void:
         _action_key("fire_missile_key", KEY_M)
         _action_key("snap_roll_key", KEY_R)
         _action_key("look_around", KEY_C)
-        _action_key("change_view", KEY_SPACE)
+        _action_key("change_view", KEY_C)
+        # Space is the primary missile-evasion snap roll; R remains an alternate.
+        _action_key("snap_roll", KEY_SPACE)
+        _action_key("snap_roll", KEY_R)
         _action_key("streak_1", KEY_1)
         _action_key("streak_2", KEY_2)
         _action_key("pause", KEY_ESCAPE)
