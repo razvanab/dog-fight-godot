@@ -1,6 +1,6 @@
-# STORM: First Lightning
+# Dog-fight: Godot
 
-**STORM: First Lightning** is a 3D arcade flight-combat prototype built with **Godot Engine 4.8**. It is a fan-made mechanics study inspired by the gameplay ideas of [storm.game](https://storm.game/), focused on flying a jet, engaging enemy drones, avoiding incoming missiles, and building pilot progression through repeated combat sessions.
+**Dog-fight: Godot** is a 3D arcade flight-combat prototype built with **Godot Engine 4.8**. It is a fan-made mechanics, focused on flying a jet, engaging enemy drones, avoiding incoming missiles, and building pilot progression through repeated combat sessions.
 
 This project is an experimental game prototype rather than a finished commercial release. Its environment and aircraft are assembled largely from procedural and placeholder 3D geometry, with the intention that models and visual assets can be replaced or expanded.
 
@@ -95,10 +95,6 @@ AI assistance does not mean every feature is guaranteed to be bug-free or fully 
 ## Project status
 
 This is a prototype / mechanics study. Visuals use placeholder and procedurally generated geometry in several places, and gameplay balance and behaviour may change as development continues. Contributions, bug reports, and suggestions are welcome.
-
-## Inspiration and attribution
-
-The project describes itself in-game as a fan-made mechanics study of **storm.game**. It is not presented as an official game or an official product of the original game's creators.
 
 ## License
 
