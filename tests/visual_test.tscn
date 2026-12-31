@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c3vwjyadfl1sj"]
+
+[ext_resource type="Script" uid="uid://dlqevxuwivahv" path="res://tests/visual_test.gd" id="1_visual"]
+
+[node name="VisualTest" type="Node3D" unique_id=2066747072]
+script = ExtResource("1_visual")

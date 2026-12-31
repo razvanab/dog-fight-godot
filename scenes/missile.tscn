@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b1dd0bvhgxgeo"]
+
+[ext_resource type="Script" uid="uid://i3i11l2o1drj" path="res://scripts/missile.gd" id="1_missile"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_msl"]
+radius = 0.7
+
+[node name="Missile" type="Area3D" unique_id=994743976]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_missile")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1653929458]
+shape = SubResource("SphereShape3D_msl")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bx0iin83cw0ky"]
+
+[ext_resource type="Script" uid="uid://bts1kd60i3pi" path="res://tests/menu_visual_test.gd" id="1_menu"]
+
+[node name="MenuVisualTest" type="Node3D" unique_id=251452757]
+script = ExtResource("1_menu")

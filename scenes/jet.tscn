@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://qsh7de5ife84"]
+
+[ext_resource type="Script" uid="uid://dp4llb8riyfcv" path="res://scripts/jet.gd" id="1_jet"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jet"]
+size = Vector3(2.6, 1.2, 6)
+
+[node name="Jet" type="CharacterBody3D" unique_id=648784758]
+collision_layer = 4
+script = ExtResource("1_jet")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1825585806]
+shape = SubResource("BoxShape3D_jet")
