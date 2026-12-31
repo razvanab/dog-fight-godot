@@ -23,7 +23,7 @@ The current gameplay bindings are:
 
 | Input | Action |
 | --- | --- |
-| Mouse | Steer the aircraft |
+| Mouse (vertical movement) | Pitch the aircraft up / down |\n| **W / S** | Pitch up / down |\n| **A / D** | Yaw left / right |\n| **Left / Right arrow** | Roll left / right |
 | **Shift** | Throttle / accelerate for takeoff |
 | **X** | Brake |
 | **Left mouse button** | Fire cannon |
