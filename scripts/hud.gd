@@ -439,7 +439,7 @@ func _build_center_labels() -> void:
         _view_label.modulate.a = 0.0
         add_child(_view_label)
 
-        _hint_label = _label("MOUSE steer  |  SHIFT throttle  |  X brake  |  R roll  |  RMB missile  |  1 / 2 streaks  |  SPACE camera  |  ESC pause", 11, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+        _hint_label = _label("MOUSE steer  |  SHIFT throttle  |  X brake  |  SPACE evade  |  RMB missile  |  C camera  |  1 / 2 streaks  |  ESC pause", 11, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
         _hint_label.anchor_left = 1.0
         _hint_label.anchor_right = 1.0
         _hint_label.anchor_top = 1.0
