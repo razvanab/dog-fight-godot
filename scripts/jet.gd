@@ -37,7 +37,7 @@ const TurretScript = preload("res://scripts/turret.gd")
 const BASE_MAX_SPEED := 220.0
 const BOOST_MAX_SPEED := 300.0
 const STALL_SPEED := 50.0
-const TAKEOFF_SPEED := 75.0
+const TAKEOFF_SPEED := 95.0
 const CRUISE_FRACTION := 0.8  # auto-throttle holds this share of max_speed
 const ACCEL := 36.0
 const BRAKE := 70.0
@@ -268,10 +268,13 @@ func _ground_handling(inp: Dictionary, delta: float) -> void:
         rotation.x = 0.0
         rotation.z = 0.0
 
-        # Holding SHIFT is enough to take off, like the original.
+        # Holding SHIFT is enough to take off. Raise the collision body clear
+        # of the runway before pitching up: the long fuselage otherwise clips
+        # the runway while rotating and the landing handler resets speed to 0.
         if speed >= TAKEOFF_SPEED:
                 grounded = false
                 airborne = true
+                global_position.y = GROUND_Y + 0.85
                 rotate_object_local(Vector3.RIGHT, deg_to_rad(8.0))
                 took_off.emit()
 
