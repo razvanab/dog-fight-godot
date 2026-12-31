@@ -94,7 +94,7 @@ AI assistance does not mean every feature is guaranteed to be bug-free or fully 
 
 ## Project status
 
-This is a prototype / mechanics study. Visuals use placeholder and procedurally generated geometry in several places, and gameplay balance and behaviour may change as development continues. Contributions, bug reports, and suggestions are welcome.
+This is a prototype game. Visuals use placeholder and procedurally generated geometry in several places, and gameplay balance and behaviour may change as development continues. Contributions, bug reports, and suggestions are welcome.
 
 ## License
 
