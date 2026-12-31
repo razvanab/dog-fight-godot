@@ -39,15 +39,18 @@ func _ready() -> void:
 	_check("stick deflected by mouse", jet.stick.y > 0.9, "stick=%s" % jet.stick)
 	_check("full-stick pitch rate ~110 deg/s", turned > 95.0 and turned < 122.0, "turned=%.1f deg in 1 s" % turned)
 
-	# 3. Roll rate: 40% stick right for 0.5 s banks ~50 deg.
+	# 3. Roll remains on the arrow keys; horizontal mouse motion does not roll.
 	_level_flight(170.0)
 	jet.reset_stick()
-	_motion(Vector2(240.0, 0.0))
+	_motion(Vector2(600.0, 0.0))
 	var bank0: float = jet._bank_angle()
+	Input.action_press("roll_right")
 	for i in 30:
 		await get_tree().physics_frame
+	Input.action_release("roll_right")
 	var bank1: float = jet._bank_angle()
-	_check("roll rate ~250 deg/s", rad_to_deg(bank1 - bank0) > 28.0 and rad_to_deg(bank1 - bank0) < 60.0, "bank delta=%.1f deg in 0.5 s at 40%% stick" % rad_to_deg(bank1 - bank0))
+	_check("horizontal mouse does not roll", absf(jet.stick.x) < 0.001, "stick.x=%.3f" % jet.stick.x)
+	_check("keyboard roll rate", absf(rad_to_deg(bank1 - bank0)) > 28.0, "bank delta=%.1f deg in 0.5 s" % rad_to_deg(bank1 - bank0))
 
 	# 4. Flight assist: releasing the stick levels the wings; switched off, the bank holds.
 	jet.reset_stick()
