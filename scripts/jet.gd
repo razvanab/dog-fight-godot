@@ -3,10 +3,9 @@ extends CharacterBody3D
 ## forgiving stall, cannon, lock-on missiles, kill streaks, snap roll and
 ## missile dodge/counter.
 ##
-## Steering is a virtual stick: while flying the mouse is captured and its
-## motion deflects the stick (drawn on the HUD); the keys deflect it too. The
-## camera rolls with the jet, so screen-up is always the jet's up: stick up =
-## nose up, stick right = roll right, however banked you are.
+## Pitch is controlled by vertical mouse movement or W/S. Yaw is controlled
+## independently with A/D; roll remains on the arrow keys. The camera rolls
+## with the jet, so screen-up is always the jet's up.
 ##
 ## Forward is -Z, up is +Y. All art is placeholder geometry under "Model".
 
@@ -184,25 +183,20 @@ func _gather_input(delta: float) -> Dictionary:
         if Input.is_action_pressed("pitch_down"):
                 key_pitch -= 1.0
 
-        # Virtual stick: relative mouse motion deflects it, the keys add to it.
+        # Mouse controls pitch only. Horizontal mouse movement is intentionally
+        # ignored so it cannot unexpectedly roll the aircraft while aiming.
         var settings: Dictionary = GameState.settings
         var sens := float(settings.get("sensitivity", 1.0))
         if stick_active:
                 var gain := sens / MOUSE_STICK_PX
                 var y_sign := 1.0 if bool(settings.get("invert_y", false)) else -1.0
-                stick.x += _rel.x * gain
                 stick.y += _rel.y * y_sign * gain
                 if bool(settings.get("stick_auto_center", false)):
-                        stick = stick.move_toward(Vector2.ZERO, STICK_DECAY * delta)
+                        stick.y = move_toward(stick.y, 0.0, STICK_DECAY * delta)
         _rel = Vector2.ZERO
-        stick = stick.limit_length(1.0)
-        var stick_x := 0.0
-        var stick_y := 0.0
-        if absf(stick.x) > INPUT_DEADZONE:
-                stick_x = stick.x
-        if absf(stick.y) > INPUT_DEADZONE:
-                stick_y = stick.y
-        _roll_cmd = clampf(key_roll + stick_x, -1.0, 1.0)
+        stick.y = clampf(stick.y, -1.0, 1.0)
+        var stick_y := stick.y if absf(stick.y) > INPUT_DEADZONE else 0.0
+        _roll_cmd = key_roll
         _pitch_cmd = clampf(key_pitch + stick_y, -1.0, 1.0)
 
         return {
