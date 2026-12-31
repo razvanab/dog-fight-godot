@@ -30,7 +30,7 @@ func _ready() -> void:
 	# 2. Virtual stick: real mouse events deflect the stick; full up pitches ~110 deg/s.
 	_level_flight(170.0)
 	jet.reset_stick()
-	_motion(Vector2(0.0, -240.0))
+	_motion(Vector2(0.0, -600.0))
 	var fwd0: Vector3 = -jet.global_transform.basis.z
 	for i in 60:
 		await get_tree().physics_frame
@@ -42,7 +42,7 @@ func _ready() -> void:
 	# 3. Roll rate: 40% stick right for 0.5 s banks ~50 deg.
 	_level_flight(170.0)
 	jet.reset_stick()
-	_motion(Vector2(96.0, 0.0))
+	_motion(Vector2(240.0, 0.0))
 	var bank0: float = jet._bank_angle()
 	for i in 30:
 		await get_tree().physics_frame
