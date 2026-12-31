@@ -62,7 +62,7 @@ func _build() -> void:
         vbox.add_child(sens_row)
         sens_row.add_child(_label("MOUSE SENSITIVITY", 14, TEXT))
         var sens := HSlider.new()
-        sens.min_value = 0.3
+        sens.min_value = 0.05
         sens.max_value = 2.0
         sens.step = 0.05
         sens.value = float(GameState.settings.get("sensitivity", 1.0))
