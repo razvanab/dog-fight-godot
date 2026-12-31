@@ -80,7 +80,7 @@ func _build() -> void:
         footer.offset_bottom = -26
         add_child(footer)
 
-        var controls := _label("MOUSE steer  |  SHIFT throttle  |  X brake  |  LMB cannon  |  RMB missile  |  R roll  |  SPACE camera  |  1 / 2 streaks", 11, DIM, HORIZONTAL_ALIGNMENT_CENTER)
+        var controls := _label("MOUSE / W S pitch  |  A D yaw  |  ARROWS roll  |  SHIFT throttle  |  X brake  |  LMB cannon  |  RMB missile  |  SPACE evade  |  C camera  |  1 / 2 streaks", 11, DIM, HORIZONTAL_ALIGNMENT_CENTER)
         controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
         controls.offset_top = -26
         controls.offset_bottom = -8
